@@ -180,6 +180,12 @@ html{scroll-behavior:smooth}
 
 /* Publicação: celulares não aumentam textos sozinhos e nada cria rolagem lateral */
 html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden}
+/* Publicação, celular: o toroide menor concentra as partículas e estoura o brilho; baixa a intensidade. Data e local alinhados à esquerda, como o resto da capa */
+@media (max-width:600px){
+[data-torus-gl]{filter:brightness(1.2)!important}
+[data-torus-glow]{filter:blur(22px) saturate(1.3) brightness(1)!important}
+.cv-data,.cv-local{text-align:left!important}
+}
 /* Publicação: os blocos de texto da capa têm caixas largas e invisíveis; deixam o arrasto passar para a toroide. Só os links continuam clicáveis */
 .capa-stage,.capa-stage *{pointer-events:none!important}
 .capa-stage a{pointer-events:auto!important}
