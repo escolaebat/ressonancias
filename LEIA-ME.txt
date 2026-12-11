@@ -1,27 +1,15 @@
-PÁGINA DA EXPOSIÇÃO "RESSONÂNCIAS POÉTICAS" — EBAT RIO
-Versão independente (HTML estático)
+PÁGINA "RESSONÂNCIAS POÉTICAS" — EBAT RIO (versão com todos os arquivos na mesma pasta)
 
-CONTEÚDO
-  index.html     a página inteira (textos, estilos e lista de obras)
-  assets/img/    fotos do slider, logos e régua de patrocínio
-  assets/js/     particulas.js (toroide e manchas de luz) e slider.js (fotos)
+Esta versão NÃO tem subpastas: index.html, imagens (.png/.jpg/.webp) e scripts (.js)
+ficam todos juntos, para o envio pelo site do GitHub não perder nenhum arquivo.
 
-PUBLICAR NO GITHUB PAGES (mesmo caminho do Fliperama)
-1. No GitHub, crie um repositório novo (ex.: "ressonancias") na conta da EBAT.
-2. Descompacte este zip e envie para o repositório o index.html e a pasta
-   assets (não o .zip): "Add file > Upload files" e commit.
-   O index.html precisa ficar na raiz, ao lado da pasta assets.
-3. Settings > Pages > "Deploy from a branch" > branch main, pasta / (root).
-4. Ainda em Pages, em "Custom domain", digite o subdomínio escolhido
-   (ex.: ressonancias.ebat.com.br) e salve.
-5. No DNS do domínio ebat.com.br, crie um registro CNAME para esse subdomínio,
-   apontando para o mesmo destino usado pelo fliperama.ebat.com.br.
-6. Quando o GitHub liberar, marque "Enforce HTTPS".
-7. Abra o endereço e confira: capa com toroide, slider, obras, mapa e redes.
-
-OBSERVAÇÕES
-- O mapa (Google Maps) e as fontes (Google Fonts e Fontshare) precisam de internet.
-- Para editar textos, abra o index.html em um editor de texto. A lista de obras
-  está em <li class="obra">...</li>, uma por obra.
+GITHUB PAGES
+1. No repositório, clique em Add file > Upload files.
+2. Descompacte o zip e selecione TODOS os arquivos (Ctrl+A) dentro da pasta. Arraste-os
+   para a janela do GitHub (ou use "choose your files") e faça o commit.
+3. Confira que a raiz do repositório mostra index.html, particulas.js, slider.js e as imagens.
+4. Settings > Pages > Deploy from a branch > main > / (root).
+5. Custom domain: digite o subdomínio escolhido. No DNS, crie o CNAME como o do fliperama.
+6. Marque "Enforce HTTPS" quando liberar.
 
 Desenvolvimento: Camila Leite (@humanacamila)
