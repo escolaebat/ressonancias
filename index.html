@@ -135,6 +135,9 @@ html{scroll-behavior:smooth}
 /* Publicação: os blocos de texto da capa têm caixas largas e invisíveis; deixam o arrasto passar para a toroide. Só os links continuam clicáveis */
 .capa-stage,.capa-stage *{pointer-events:none!important}
 .capa-stage a{pointer-events:auto!important}
+/* O arrasto também passa pelas margens do bloco de fotos; só as fotos, setas e pontos respondem */
+.fotos-sec,.fotos-wrap,.slider,.slider-dots{pointer-events:none!important}
+.slider-track,.slider-btn,.slider-dot{pointer-events:auto!important}
 </style>
 </head>
 <body>
