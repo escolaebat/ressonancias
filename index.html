@@ -152,21 +152,22 @@ html{scroll-behavior:smooth}
 .ficha-row dt{text-align:left!important}
 .local-fundo{width:900px!important;height:900px!important;left:-380px!important}
 }
-/* Celular: a capa vira uma coluna */
+/* Celular: a capa segue a prancha "Capa — mobile" (390 px de largura; --ms ajusta a escala em telas menores ou maiores) */
 @media (max-width:600px){
-.capa{height:auto!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:14px!important;padding:28px 20px 28px!important;box-sizing:border-box!important;overflow:visible!important}
-.capa-stage{position:static!important;display:contents!important;width:auto!important;height:auto!important;margin:0!important;transform:none!important}
+.capa{height:calc(440px * var(--ms,1))!important;display:block!important;padding:0!important;gap:0!important;overflow:visible!important}
+.capa-stage{position:absolute!important;left:0!important;top:0!important;width:390px!important;height:440px!important;margin:0!important;max-width:none!important;display:block!important;transform-origin:0 0;transform:scale(var(--ms,1))!important}
 .capa-stage>[data-dc-group]{display:contents!important}
-.cv{position:static!important;width:auto!important;height:auto!important;left:auto!important;right:auto!important;top:auto!important;margin:0!important;flex:none!important;max-width:100%!important;box-sizing:border-box}
-.cv-top{order:1;text-align:left!important;font-size:11px!important;letter-spacing:0.22em!important}
-.cv-titulo{order:2;font-size:13.8vw!important;font-size:13.8cqw!important;letter-spacing:-0.082em!important;line-height:1.1!important;white-space:nowrap!important}
-.cv-sub{order:3;font-size:9vw!important;font-size:9cqw!important;letter-spacing:0.58em!important;line-height:1.15!important;white-space:nowrap!important}
-.cv-exp{order:4;text-align:left!important;font-size:max(10px,2.8vw)!important;font-size:max(10px,2.8cqw)!important;letter-spacing:0.22em!important;line-height:1.6!important}
-.cv-data{order:5;font-size:5.6vw!important;font-size:5.6cqw!important;letter-spacing:0.1em!important;white-space:nowrap!important}
-.cv-local{order:6;font-size:4.6vw!important;font-size:4.6cqw!important;letter-spacing:0.12em!important}
-.cv-torus{order:7;position:relative!important;right:auto!important;bottom:auto!important;transform:none!important;width:calc(100% + 40px)!important;height:auto!important;aspect-ratio:1/1;margin:8px -20px 0 -20px!important}
-.cv-rodape:not(.cv-exp){order:8;text-align:center!important;font-size:11px!important;letter-spacing:0.2em!important;line-height:1.6!important}
-.cv-seta{order:9;align-self:center!important;width:22px!important;height:22px!important;margin:4px 0 0!important}
+.cv{position:absolute!important;margin:0!important;max-width:none!important;box-sizing:border-box;flex:none!important;right:auto!important;height:auto!important}
+.cv-top{left:23px!important;top:62px!important;width:314px!important;text-align:center!important;font-size:11px!important;letter-spacing:2.42px!important}
+.cv-titulo{left:19px!important;top:133px!important;width:350px!important;text-align:left!important;font-size:54px!important;letter-spacing:-4.4px!important;line-height:1.1!important;white-space:nowrap!important}
+.cv-sub{left:21px!important;top:182px!important;width:350px!important;text-align:left!important;font-size:35px!important;letter-spacing:20px!important;line-height:1.15!important;white-space:nowrap!important}
+.cv-exp{left:23px!important;top:223px!important;width:269px!important;text-align:left!important;font-size:11px!important;letter-spacing:2.4px!important;line-height:1.6!important}
+.cv-data{left:21px!important;top:313px!important;width:350px!important;text-align:center!important;font-size:22px!important;letter-spacing:2.2px!important;line-height:1.13!important;white-space:nowrap!important}
+.cv-local{left:21px!important;top:347px!important;width:350px!important;text-align:center!important;font-size:18px!important;letter-spacing:2.15px!important;line-height:1.13!important;white-space:nowrap!important}
+.cv-rodape:not(.cv-exp){left:20px!important;top:388px!important;width:350px!important;text-align:center!important;font-size:11px!important;letter-spacing:2.2px!important;line-height:1.6!important}
+.cv-seta{left:184px!important;top:411px!important;width:22px!important;height:22px!important}
+.cv-torus{position:absolute!important;left:calc(42px * var(--ms,1))!important;top:calc(139px * var(--ms,1))!important;right:auto!important;bottom:auto!important;width:calc(350px * var(--ms,1))!important;height:calc(350px * var(--ms,1))!important;transform:none!important;margin:0!important}
+.fotos-wrap{padding:28px 16px 48px!important}
 .desc{padding:40px 20px 56px!important;gap:24px!important}
 .desc-texto{font-size:18px!important;line-height:1.65!important;text-align:left!important;hyphens:none;-webkit-hyphens:none}
 .desc-texto>div{font-size:17px!important}
@@ -184,7 +185,6 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden}
 @media (max-width:600px){
 [data-torus-gl]{filter:brightness(1.2)!important}
 [data-torus-glow]{filter:blur(22px) saturate(1.3) brightness(1)!important}
-.cv-data,.cv-local{text-align:left!important}
 }
 /* Publicação: os blocos de texto da capa têm caixas largas e invisíveis; deixam o arrasto passar para a toroide. Só os links continuam clicáveis */
 .capa-stage,.capa-stage *{pointer-events:none!important}
@@ -510,7 +510,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden}
 class Pagina {
   componentDidMount() { this.fitCapa(); this.onFit = () => this.fitCapa(); window.addEventListener('resize', this.onFit); this.findTorus(); this.torusTimer = setInterval(() => { this.fitCapa(); this.findTorus(); this.findExtras(); }, 600); this.findExtras(); this.startParallax(); }
   // Em telas entre 601px e 1440px a capa inteira é reduzida proporcionalmente (fator --cs usado no CSS)
-  fitCapa() { const c = document.querySelector('.capa'); if (!c) return; const w = c.clientWidth; const k = w > 600 ? Math.min(1, w / 1440) : 1; c.style.setProperty('--cs', k.toFixed(4)); }
+  fitCapa() { const c = document.querySelector('.capa'); if (!c) return; const w = c.clientWidth; const k = w > 600 ? Math.min(1, w / 1440) : 1; c.style.setProperty('--cs', k.toFixed(4)); c.style.setProperty('--ms', (w <= 600 ? w / 390 : 1).toFixed(4)); }
   componentWillUnmount() { this.gone = true; clearInterval(this.torusTimer); window.removeEventListener('resize', this.onFit); if (this.stopParallax) { this.stopParallax(); this.stopParallax = null; } if (this.stopTorus) { this.stopTorus(); this.stopTorus = null; } if (this.extras) { this.extras.forEach((stop) => stop && stop()); this.extras.clear(); } }
 
   // Efeito de partículas nas manchas de luz (nuvem) e no anel do bloco Meta Gallery (toro leve, sem mix-blend-mode).
